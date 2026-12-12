@@ -7,6 +7,7 @@ spec:
   repo: https://github.com/DataKnifeAI/gitops-tools
   branch: main
   paths:
+    - github-runner/overlays/nprd-apps
     - gitlab-runner/overlays/nprd-apps
     - harbor/overlays/nprd-apps
   clientSecretName: ""

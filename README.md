@@ -27,6 +27,7 @@ See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for detailed setup instructions.
 .
 ├── authentik/       # Authentik SSO identity provider (prd-apps)
 ├── harbor/          # Harbor registry deployment
+├── github-runner/   # GitHub Actions ARC runners (nprd-apps)
 ├── gitlab-runner/   # GitLab CI/CD runners
 ├── scripts/         # Setup and utility scripts
 ├── secrets/         # Secret templates and examples
