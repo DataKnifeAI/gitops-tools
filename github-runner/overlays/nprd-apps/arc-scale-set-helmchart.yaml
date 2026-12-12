@@ -1,0 +1,36 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: dkai-nprd
+  namespace: arc-runners
+spec:
+  chart: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+  version: "0.15.1"
+  targetNamespace: arc-runners
+  valuesContent: |-
+    githubConfigUrl: https://github.com/DataKnifeAI
+    githubConfigSecret: arc-github-app
+    runnerGroup: "NRPD Auto Scale"
+    runnerScaleSetName: dkai-nprd
+    minRunners: 1
+    maxRunners: 5
+    template:
+      spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+                - matchExpressions:
+                    - key: node-role.kubernetes.io/control-plane
+                      operator: DoesNotExist
+        containers:
+          - name: runner
+            image: ghcr.io/actions/actions-runner:2.339.0
+            command: ["/home/runner/run.sh"]
+            resources:
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                cpu: "2"
+                memory: 4Gi
