@@ -1,0 +1,12 @@
+# Fleet configuration for GitHub ARC on nprd-apps.
+# Secret arc-runners/arc-github-app must exist before the scale set chart applies.
+defaultNamespace: arc-systems
+
+helm:
+  takeOwnership: true
+
+targetCustomizations:
+  - name: nprd-apps
+    clusterSelector:
+      matchLabels:
+        management.cattle.io/cluster-display-name: nprd-apps

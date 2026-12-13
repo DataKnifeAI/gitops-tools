@@ -10,7 +10,7 @@ Fleet uses **separate GitRepos per cluster** because GitRepo targets apply to al
 
 | GitRepo | Targets | Paths |
 |---------|---------|-------|
-| `gitops-tools-nprd-apps` | nprd-apps | gitlab-runner, harbor |
+| `gitops-tools-nprd-apps` | nprd-apps | github-runner, gitlab-runner, harbor |
 | `gitops-tools-prd-apps` | prd-apps | authentik |
 
 **Apply the prd-apps GitRepo** (from rancher-manager context):
@@ -26,6 +26,7 @@ Overlay directories only to prevent bundle conflicts:
 ```yaml
 # gitops-tools-nprd-apps
 paths:
+  - github-runner/overlays/nprd-apps
   - gitlab-runner/overlays/nprd-apps
   - harbor/overlays/nprd-apps
 
@@ -56,6 +57,14 @@ Each overlay directory contains **all necessary files** (copied from base):
 
 ```
 .
+├── github-runner/
+│   └── overlays/
+│       └── nprd-apps/           # Cluster-specific overlay (deployed)
+│           ├── fleet.yaml
+│           ├── kustomization.yaml
+│           ├── arc-controller-helmchart.yaml
+│           └── arc-scale-set-helmchart.yaml
+│
 ├── gitlab-runner/
 │   ├── base/                    # Base configuration (reference only)
 │   └── overlays/
@@ -123,6 +132,7 @@ Fleet creates bundles with names based on the monitored path:
 
 - `harbor/overlays/nprd-apps` → `gitops-tools-nprd-apps-harbor-overlays-nprd-apps`
 - `gitlab-runner/overlays/nprd-apps` → `gitops-tools-nprd-apps-gitlab-runner-overlays-nprd-apps`
+- `github-runner/overlays/nprd-apps` → `gitops-tools-nprd-apps-github-runner-overlays-nprd-apps`
 
 ## Common Issues and Solutions
 
