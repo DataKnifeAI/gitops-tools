@@ -12,30 +12,30 @@ spec:
   valuesContent: |-
     # GitLab Runner configuration
     # See: https://docs.gitlab.com/runner/install/kubernetes/
-    
+
     # GitLab URL - update with your GitLab instance URL
     gitlabUrl: https://gitlab.com
     # Or for self-hosted: https://gitlab.example.com
-    
+
     # Runner authentication token (glrt-*) is stored in gitlab-runner-secret.
     # ⚠️  DO NOT PUT THE TOKEN HERE - it will be committed to git!
     #
     # To set/update the token:
     #   ./scripts/runner-setup.sh gitlab
     #   ./scripts/runner-config.sh
-    
+
     # RBAC configuration
     rbac:
       create: true
-    
+
     # Service account configuration
     serviceAccount:
       create: true
-    
+
     # Runner pod replicas for high availability
     # With 10 replicas and concurrent: 3, total capacity = 30 concurrent jobs
     replicas: 10
-    
+
     # Runner configuration
     runners:
       # Reference pre-created secret with runner-token (glrt-* authentication token)
@@ -59,22 +59,22 @@ spec:
             cpu_request_overwrite_max_allowed = "2"
             memory_limit_overwrite_max_allowed = "4Gi"
             memory_request_overwrite_max_allowed = "4Gi"
-            
+
             # BuildKit rootless support - disable AppArmor for build containers
             # This allows BuildKit rootless to perform required mount operations
             [runners.kubernetes.pod_annotations]
               "container.apparmor.security.beta.kubernetes.io/build" = "unconfined"
-            
+
             # Harbor (harbor.dataknife.net) uses the public Let's Encrypt chain on ingress.
             # Job pods verify registry TLS with the image default CA bundle — do not mount
             # /etc/docker/certs.d/harbor.dataknife.net (avoids stale or mismatched custom CA).
-      
+
       # Runner tags (for group-level runner)
       tags: "kubernetes,managed-cicd,docker"
-      
+
       # Runner executor
       executor: kubernetes
-      
+
       # Builds configuration
       builds:
         # CPU limit for build pods
@@ -85,18 +85,18 @@ spec:
         cpuRequest: "100m"
         # Memory request for build pods
         memoryRequest: "128Mi"
-      
+
       # Service configuration
       service:
         enabled: false
-      
+
       # Cache configuration
       cache:
         # Use Kubernetes volume for cache
         cacheType: "kubernetes"
         cachePath: "/cache"
         cacheShared: true
-    
+
     # Resources for the runner pod
     resources:
       requests:
@@ -105,11 +105,11 @@ spec:
       limits:
         cpu: 500m
         memory: 512Mi
-    
+
     # Metrics configuration
     metrics:
       enabled: false
-    
+
     # Image configuration — registry.gitlab.com/gitlab-org/gitlab-runner
     # Pin 19.4.4 patch (chart appVersion defaults to alpine-v19.4.0)
     image:
@@ -117,16 +117,16 @@ spec:
       image: gitlab-org/gitlab-runner
       tag: alpine-v19.4.4
     imagePullPolicy: IfNotPresent
-    
+
     # Check interval for new jobs
     checkInterval: 30
-    
+
     # Concurrent job limit per runner pod
     # This controls how many jobs each runner pod can handle simultaneously
     # Each job runs in a separate pod, so this effectively controls autoscaling
     # With 10 replicas and concurrent: 3, total capacity = 30 concurrent jobs
     # Adjust based on cluster capacity and job resource requirements
     concurrent: 3
-    
+
     # Runner registration timeout
     registrationTimeout: 180
